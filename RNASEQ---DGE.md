@@ -28,18 +28,18 @@ library("ggpubr")
 #/////////////////
 #Read input file
 inputcondition = "smooth_muscle_contractility3.csv"
-inputMcount    = "MergedCounts.csv"
+inputMcount = "MergedCounts.csv"
 inputlengthgene= "genelengthMeng.txt"
-gf             = "Homo_sapiens.GRCh37.75.gtf"
+gf = "Homo_sapiens.GRCh37.75.gtf"
 
-outputcpm      = "2019_ABgorupsCPM2.txt"
-outputrpkm     = "2019_ABgorupsrpkm2.txt"
+outputcpm  = "2019_ABgorupsCPM2.txt"
+outputrpkm = "2019_ABgorupsrpkm2.txt"
 
+#read metadata
 sri = read.csv(inputcondition, stringsAsFactors=FALSE, sep=";")
 sri = sri[order(sri$donors),]
 
+#read counts matrix
 MergedCount=read.table(inputMcount, header=T,sep=";",row.names = 1)
 gene=read.table(inputlengthgene, header=T,sep="\t",row.names = 1)
-
-
 ```
