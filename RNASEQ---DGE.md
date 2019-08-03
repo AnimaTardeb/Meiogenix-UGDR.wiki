@@ -1,7 +1,7 @@
 
 ## Why?
 
-This wiki is considered as notes of my work and could be useful for some beginner in differential gene analysis (DGE)
+This wiki is considered as notes of my work. However, it could be useful for some beginners in differential gene analysis (DGE).
 Several tutorials are present to help in the DGE analysis. Following those tutorials, I was able to create my own pipeline to analyse RNASeq data. The most relevant for me are: 
 
 * [HBC-DGE-workshop](https://hbctraining.github.io/DGE_workshop_salmon/schedule/)
