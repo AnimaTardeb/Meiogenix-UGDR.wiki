@@ -85,10 +85,10 @@ plotPCA(rld, intgroup=c('groups', 'samples"),ntop = 6000, returnData = F)
 p <- plotPCA(rld,intgroup=c('groups'),ntop = 6000, returnData = F)+theme_light()
 p + geom_text(aes_string(x = "PC1", y = "PC2", label = "name"), color = "black")+theme_light()
 dev.off()
-
 ```
 
 5. RUN Deseq2()
+
 You can run the Deseq2 for differential gene expression 
 ```R
 dds <- DESeq(dds)
@@ -114,6 +114,7 @@ up=sum(res$padj < 0.05 & res$log2FoldChange >= 0.5 , na.rm=TRUE)
 down=sum(res$padj < 0.05 & res$log2FoldChange <= -0.5, na.rm=TRUE)
 up
 down
+```
 
 It would be interesting to see the distribution of the pvalue of the results.
 
