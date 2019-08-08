@@ -45,6 +45,8 @@ MergedCount=read.table(inputMcount, header=T,sep=";",row.names = 1)
 gene=read.table(inputlengthgene, header=T,sep="\t",row.names = 1)
 ```
 
-2. Normalize the counts, estimate dispersion and fit curve to gene-wise dispersion. All these is carried out buy Deseq() function. for more information about these steps [See ](https://hbctraining.github.io/DGE_workshop/lessons/04_DGE_DESeq2_analysis.html). > DESeq2 will model the raw counts, using normalization factors (size factors) to account for differences in library depth. Then, it will estimate the gene-wise dispersions and shrink these estimates to generate more accurate estimates of dispersion to model the counts. Finally, DESeq2 will fit the negative binomial model and perform hypothesis testing using the Wald test or Likelihood Ratio Test.
+2. Normalize the counts, estimate dispersion and fit curve to gene-wise dispersion. All these is carried out buy Deseq() function. for more information about these steps [See ](https://hbctraining.github.io/DGE_workshop/lessons/04_DGE_DESeq2_analysis.html). 
 
+> DESeq2 will model the raw counts, using normalization factors (size factors) to account for differences in library depth. Then, it will estimate the gene-wise dispersions and shrink these estimates to generate more accurate estimates of dispersion to model the counts. Finally, DESeq2 will fit the negative binomial model and perform hypothesis testing using the Wald test or Likelihood Ratio Test.>
+**Credit: hbctraining.github.io.**
  However, 
