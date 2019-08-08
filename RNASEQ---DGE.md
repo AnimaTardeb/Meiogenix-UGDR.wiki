@@ -1,8 +1,8 @@
 
 ## Why?
 
-This wiki is considered as notes of my work. However, it could be useful for some beginners in differential gene analysis (DGE).
-Several tutorials are present to help in the DGE analysis. Following those tutorials, I was able to create my own pipeline to analyse RNASeq data. The most relevant for me are: 
+This wiki is just notes of my work. However, it could be useful for some beginners in differential gene analysis (DGE).
+Several tutorials are present to help in DGE analysis. Following those tutorials, I was able to create my own pipeline to analyse RNASeq data. The most relevant for me are: 
 
 * [HBC-DGE-workshop](https://hbctraining.github.io/DGE_workshop_salmon/schedule/)
 * [DESeq2 tutorial ](http://bioconductor.org/packages/devel/bioc/vignettes/DESeq2/inst/doc/DESeq2.html)
@@ -13,7 +13,8 @@ Many tools/methods are available to analyse differential gene expression and eac
 In this wiki I will be using DESeq2 to analyse my RNASeq data for DGE. 
 
 ## How ?
-1. I like loading all the packages, inputs and outputs (files and folders) before starting my analysis
+
+1. I like loading all the packages, inputs and outputs files and folders before starting my analysis
 ```R
 
 source("http://www.Bioconductor.org/biocLite.R")
@@ -43,3 +44,7 @@ sri = sri[order(sri$donors),]
 MergedCount=read.table(inputMcount, header=T,sep=";",row.names = 1)
 gene=read.table(inputlengthgene, header=T,sep="\t",row.names = 1)
 ```
+
+2. Normalize the counts, estimate dispersion and fit curve to gene-wise dispersion. All these is carried out buy Deseq() function. for more information about these steps [See ](https://hbctraining.github.io/DGE_workshop/lessons/04_DGE_DESeq2_analysis.html). > DESeq2 will model the raw counts, using normalization factors (size factors) to account for differences in library depth. Then, it will estimate the gene-wise dispersions and shrink these estimates to generate more accurate estimates of dispersion to model the counts. Finally, DESeq2 will fit the negative binomial model and perform hypothesis testing using the Wald test or Likelihood Ratio Test.
+
+ However, 
