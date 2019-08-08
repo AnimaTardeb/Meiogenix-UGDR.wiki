@@ -47,6 +47,23 @@ gene=read.table(inputlengthgene, header=T,sep="\t",row.names = 1)
 
 2. Normalize the counts, estimate dispersion and fit curve to gene-wise dispersion. All these is carried out buy Deseq() function. for more information about these steps [See ](https://hbctraining.github.io/DGE_workshop/lessons/04_DGE_DESeq2_analysis.html). 
 
-> DESeq2 will model the raw counts, using normalization factors (size factors) to account for differences in library depth. Then, it will estimate the gene-wise dispersions and shrink these estimates to generate more accurate estimates of dispersion to model the counts. Finally, DESeq2 will fit the negative binomial model and perform hypothesis testing using the Wald test or Likelihood Ratio Test.>
+> DESeq2 will model the raw counts, using normalization factors (size factors) to account for differences in library depth. Then, it will estimate the gene-wise dispersions and shrink these estimates to generate more accurate estimates of dispersion to model the counts. Finally, DESeq2 will fit the negative binomial model and perform hypothesis testing using the Wild test or Likelihood Ratio Test.
+>
+
 **Credit: hbctraining.github.io.**
- However, 
+
+ However, in case you want to pass through those steps here is the code: 
+
+```R
+dds = estimateSizeFactors(dds)
+dds = normalizationFactors(dds)
+sizeFactors(dds)
+plotDispEsts(dds)
+
+normalized_counts <- counts(dds, normalized=TRUE)
+write.table(normalized_counts, file="data/normalized_counts.txt", sep="\t", quote=F, col.names=NA)
+```
+> NOTE: DESeq2 doesn’t actually use normalized counts, rather it uses the raw counts and models the normalization inside the Generalized Linear Model (GLM). These normalized counts will be useful for downstream visualization of results, but cannot be used as input to DESeq2 or any other tools that peform differential expression analysis which use the negative binomial model.
+>
+
+**Credit: hbctraining.github.io.**
