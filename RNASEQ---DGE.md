@@ -16,7 +16,6 @@ In this wiki I will be using DESeq2 to analyse my RNASeq data for DGE.
 
 1. I like loading all the packages, inputs and outputs files and folders before starting my analysis
 ```R
-
 source("http://www.Bioconductor.org/biocLite.R")
 #biocLite( c("ShortRead","DESeq", "edgeR") )
 
@@ -26,7 +25,6 @@ library("ggplot2") #Best plots
 library("ggrepel") #Avoid overlapping labels
 library("ggpubr")
 
-#/////////////////
 #Read input file
 inputcondition = "smooth_muscle_contractility3.csv"
 inputMcount = "MergedCounts.csv"
@@ -44,18 +42,22 @@ sri = sri[order(sri$donors),]
 MergedCount=read.table(inputMcount, header=T,sep=";",row.names = 1)
 gene=read.table(inputlengthgene, header=T,sep="\t",row.names = 1)
 ```
+2. Create DESeq2Dataset object from matrix: 
+```R
+dds = DESeqDataSetFromMatrix(countData = MergedCount , colData = sri , design =~groups+donors))
 
-2. Normalize the counts, estimate dispersion and fit curve to gene-wise dispersion. All these is carried out buy Deseq() function. for more information about these steps [See ](https://hbctraining.github.io/DGE_workshop/lessons/04_DGE_DESeq2_analysis.html). 
+```
+Important: informations on how to design the formula [are here](https://hbctraining.github.io/DGE_workshop/lessons/04_DGE_DESeq2_analysis.html)
+
+3. Normalize the counts, estimate dispersion and fit curve to gene-wise dispersion. All these steps are carried out by Deseq() function. for more information about these steps [See ](https://hbctraining.github.io/DGE_workshop/lessons/04_DGE_DESeq2_analysis.html). 
 
 > DESeq2 will model the raw counts, using normalization factors (size factors) to account for differences in library depth. Then, it will estimate the gene-wise dispersions and shrink these estimates to generate more accurate estimates of dispersion to model the counts. Finally, DESeq2 will fit the negative binomial model and perform hypothesis testing using the Wild test or Likelihood Ratio Test.
+**Note Credit: hbctraining.github.io.**
 >
-
-**Credit: hbctraining.github.io.**
-
- However, in case you want to pass through those steps here is the code: 
+However, commend line to : 
 
 ```R
-dds = estimateSizeFactors(dds)
+dds = estimateSizeFactors(dds)#send back the results to dds (DESeqDataSet object).
 dds = normalizationFactors(dds)
 sizeFactors(dds)
 plotDispEsts(dds)
@@ -64,6 +66,22 @@ normalized_counts <- counts(dds, normalized=TRUE)
 write.table(normalized_counts, file="data/normalized_counts.txt", sep="\t", quote=F, col.names=NA)
 ```
 > NOTE: DESeq2 doesn’t actually use normalized counts, rather it uses the raw counts and models the normalization inside the Generalized Linear Model (GLM). These normalized counts will be useful for downstream visualization of results, but cannot be used as input to DESeq2 or any other tools that peform differential expression analysis which use the negative binomial model.
+**Note Credit: hbctraining.github.io.**
+
+in other words we can't use deseq2(normalized_counts).
 >
 
-**Credit: hbctraining.github.io.**
+4. PCA Analysis
+The PCA plot is useful to see the similarity between samples, overall effect of experiments and batch effect. Moreover, PCA plots helps in identifying samples outliers.
+ 
+```R
+library(ggplot2)
+rld <- rlogTransformation(dds, blind=TRUE)
+
+png("PCA.png", width = 7*300, height = 5*300, res = 400, pointsize = 12)
+plotPCA(rld, intgroup=c('groups', 'samples"),ntop = 6000, returnData = F)
+p <- plotPCA(rld,intgroup=c('groups'),ntop = 6000, returnData = F)+theme_light()
+p + geom_text(aes_string(x = "PC1", y = "PC2", label = "name"), color = "black")+theme_light()
+dev.off()
+
+```
