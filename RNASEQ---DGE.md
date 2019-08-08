@@ -30,6 +30,7 @@ inputcondition = "smooth_muscle_contractility3.csv"
 inputMcount = "MergedCounts.csv"
 inputlengthgene= "genelengthMeng.txt"
 gf = "Homo_sapiens.GRCh37.75.gtf"
+Length=read.table("R-gene_name_length.txt", header=T,sep="\t",row.names = 1)
 
 outputcpm  = "2019_ABgorupsCPM2.txt"
 outputrpkm = "2019_ABgorupsrpkm2.txt"
@@ -62,8 +63,6 @@ dds = normalizationFactors(dds)
 sizeFactors(dds)
 plotDispEsts(dds)
 
-normalized_counts <- counts(dds, normalized=TRUE)
-write.table(normalized_counts, file="data/normalized_counts.txt", sep="\t", quote=F, col.names=NA)
 ```
 > NOTE: DESeq2 doesn’t actually use normalized counts, rather it uses the raw counts and models the normalization inside the Generalized Linear Model (GLM). These normalized counts will be useful for downstream visualization of results, but cannot be used as input to DESeq2 or any other tools that peform differential expression analysis which use the negative binomial model.
 **Note Credit: hbctraining.github.io.**
@@ -90,9 +89,48 @@ dev.off()
 ```
 
 5. RUN Deseq2()
+You can run the Deseq2 for differential gene expression 
+```R
+dds <- DESeq(dds)
+#it would be interesting if we output the normalized cunts 
+normalized_counts <- counts(dds, normalized=TRUE)
+write.table(normalized_counts, file="data/normalized_counts.txt", sep="\t", quote=F, col.names=NA)
+```
+6.Results and visualisation
+
+Plot the dispersion that should be identical to the one plotted earlier. 
+
+Extract the results.
 
 ```R
+contrast=c("groups","B","A")
+res <- results(dds,  contrast=contrast)
+#inspecting before showing the results.
+mcols(res, use.names=TRUE)
+summary(res)
+
+#select the genes with FDR>0.05 and FDR<-0.05
+up=sum(res$padj < 0.05 & res$log2FoldChange >= 0.5 , na.rm=TRUE)
+down=sum(res$padj < 0.05 & res$log2FoldChange <= -0.5, na.rm=TRUE)
+up
+down
+
+It would be interesting to see the distribution of the pvalue of the results.
+
+```R
+#plot the pvalue
+png("mRNA_pval.png", width = 7*300, height = 5*300, res = 400, pointsize = 12)
+hist(res$pvalue,breaks=100,col="grey", xlab="p-value",main="p-value distribution")
+dev.off() #can do better plot
+```
+retrieve the results into files
+
+```R
+#Write tables: 
+respadjfc <- res[order(res$padj, decreasing = FALSE), ]
+CountsN<-counts(dds, normalized=TRUE)# or data2=fpm(dds, normalized=TRUE)
+
+write.table(respadjfc,file="mRNA-results.txt",sep="\t",quote=F)
+write.table(CountsN, file="mRNA-normalizedCounts.txt", sep="\t")
 
 ```
-
-6.Results and visualisation
