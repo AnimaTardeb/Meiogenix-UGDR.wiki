@@ -73,10 +73,13 @@ in other words we can't use deseq2(normalized_counts).
 
 4. PCA Analysis
 The PCA plot is useful to see the similarity between samples, overall effect of experiments and batch effect. Moreover, PCA plots helps in identifying samples outliers.
- 
+
+Deseq2 used regulated log transform (rlog)
 ```R
 library(ggplot2)
-rld <- rlogTransformation(dds, blind=TRUE)
+rld <- rlogTransformation(dds, blind=TRUE) 
+# vst() would run faster for more than 20 samples 
+#blind=TRUE => transformation unbiased by prior information on samples . 
 
 png("PCA.png", width = 7*300, height = 5*300, res = 400, pointsize = 12)
 plotPCA(rld, intgroup=c('groups', 'samples"),ntop = 6000, returnData = F)
@@ -85,3 +88,11 @@ p + geom_text(aes_string(x = "PC1", y = "PC2", label = "name"), color = "black")
 dev.off()
 
 ```
+
+5. RUN Deseq2()
+
+```R
+
+```
+
+6.Results and visualisation
