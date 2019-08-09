@@ -196,7 +196,8 @@ dev.off()
 Or Volcano  plot 
 
 ```R
-Script modified from the original one. However I don't remember where I get the original script. SORRY.
+
+#Script modified from the original one. However I don't remember where I get the original script. SORRY.
 png("mRNA_volcanoggplot.png", width = 7*400, height = 5*300, res = 400, pointsize = 12)
 
 mydata<-name%>%mutate(threshold = ifelse(log2FoldChange >= 1 & padj<0.05 ,"UP", ifelse(log2FoldChange<=-1 & padj<0.05, "Down", "NA")))
@@ -213,4 +214,4 @@ dev.off()
 
 ```
 
-TO BE CONTINUED ...
+ - TO BE CONTINUED ...
