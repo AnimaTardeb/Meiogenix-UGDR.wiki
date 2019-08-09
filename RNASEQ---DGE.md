@@ -141,3 +141,36 @@ write.table(CountsN, file="mRNA-normalizedCounts.txt", sep="\t")
  - At this step I will have two files. The first file `mRNA-results.txt` contains: baseMean, log2FoldChange, lfcSE, stat, pvalue, padj, the seconde one contain normalized counts (it can be FPM or FPKM depends on what you did earlier). The good think is to merge these to files into one file (See figure 1). 
 
 ![Figure 1. ](https://github.com/AnimaTardeb/DEG-RNA-seq/blob/master/Images/Présentation1.jp2)
+Figure 1: the different files obtained a the end of this step
+
+ - To Merge the two first files see bellow: 
+
+```R
+#first define the output file (you can write all the files for each step, or just the last one 
+#need some information from the gene length file.
+length=data.frame(rownames(Length),Length$name, Length$length)
+
+#table of results:
+idx=match(length$rownames.Length,rownames(respadjfc))
+Lengthmatch = as.data.frame(length[!is.na(idx),])
+tDESEQmatch = respadjfc[idx[!is.na(idx)],]
+Table1=cbind(tDESEQmatch, Lengthmatch)
+#write.table(Table1[order(Table1 $padj),],file=outputfile2,sep=";",quote=F)
+
+#table of counts
+idx=match(length$rownames.Length,rownames(data2))
+Lengthmatch = as.data.frame(length[!is.na(idx),])
+tDESEQmatch = data2[idx[!is.na(idx)],]
+Table2=cbind(tDESEQmatch, Lengthmatch)
+#write.table(Table2[order(Table2 $padj),],file=outputfile1,sep=";",quote=F)
+
+#Merge Table1 and Table2 by matching the genenames
+idx=match(rownames(Table1),rownames(Table2))
+Lengthmatch = as.data.frame(Table1[!is.na(idx),])
+tDESEQmatch = Table2[idx[!is.na(idx)],]
+Table3=cbind(tDESEQmatch, Lengthmatch)
+#The last file that merges the normalized counts and the results matched by gene name.
+write.table(Table3[order(Table3 $padj),],file=outputfile3,sep="\t",quote=F)
+
+```
+
