@@ -8,13 +8,13 @@ Several tutorials are present to help in DGE analysis. Following those tutorials
 * [DESeq2 tutorial ](http://bioconductor.org/packages/devel/bioc/vignettes/DESeq2/inst/doc/DESeq2.html)
 
 
-Many tools/methods are available to analyse differential gene expression and each is build on specific model. Various studies described comparisons between those tools/methods [see this article](https://bmcbioinformatics.biomedcentral.com/articles/10.1186/1471-2105-14-91).
+Many tools/methods are available to analyse differential gene expression and each is builds on specific model. Various studies described comparisons between those tools/methods [see this article](https://bmcbioinformatics.biomedcentral.com/articles/10.1186/1471-2105-14-91).
 
-In this wiki I will be using DESeq2 to analyse my RNASeq data for DGE. 
+In this wiki, I will be using DESeq2 to analyse my RNASeq data for DGE. 
 
 ## How ?
 
-1. I like loading all the packages, inputs and outputs files and folders before starting my analysis
+1. I like loading all the packages, inputs and output files (specify the path) and folders before starting my analysis
 ```R
 source("http://www.Bioconductor.org/biocLite.R")
 #biocLite( c("ShortRead","DESeq", "edgeR") )
@@ -50,12 +50,12 @@ dds = DESeqDataSetFromMatrix(countData = MergedCount , colData = sri , design =~
 ```
 Important: informations on how to design the formula [are here](https://hbctraining.github.io/DGE_workshop/lessons/04_DGE_DESeq2_analysis.html)
 
-3. Normalize the counts, estimate dispersion and fit curve to gene-wise dispersion. All these steps are carried out by Deseq() function. for more information about these steps [See ](https://hbctraining.github.io/DGE_workshop/lessons/04_DGE_DESeq2_analysis.html). 
+3. Normalize the counts, estimate dispersion and fit curve to gene-wide dispersion. All these steps are carried out by Deseq() function. for more information about these steps [See ](https://hbctraining.github.io/DGE_workshop/lessons/04_DGE_DESeq2_analysis.html). 
 
 > NOTE 1: DESeq2 will model the raw counts, using normalization factors (size factors) to account for differences in library depth. Then, it will estimate the gene-wise dispersions and shrink these estimates to generate more accurate estimates of dispersion to model the counts. Finally, DESeq2 will fit the negative binomial model and perform hypothesis testing using the Wild test or Likelihood Ratio Test.
 **Note Credit: hbctraining.github.io.**
 >
-However, commend line to : 
+However, command line to : 
 
 ```R
 dds = estimateSizeFactors(dds)#send back the results to dds (DESeqDataSet object).
@@ -72,7 +72,7 @@ in other words we can't use deseq2(normalized_counts).
 
 4. PCA Analysis
 
-The PCA plot is useful to see the similarity between samples, overall effect of experiments and batch effect. Moreover, PCA plots helps in identifying samples outliers.
+The PCA plot is useful to see the similarity between samples, the overall effect of the experiments and batch effect. Moreover, PCA plots help in identifying samples outliers.
 
 Deseq2 used regulated log transform (rlog)
 
@@ -138,7 +138,7 @@ write.table(respadjfc,file="mRNA-results.txt",sep="\t",quote=F)
 write.table(CountsN, file="mRNA-normalizedCounts.txt", sep="\t")
 
 ```
- - At this step I will have two files. The first file `mRNA-results.txt` contains: baseMean, log2FoldChange, lfcSE, stat, pvalue, padj, the seconde one contain normalized counts (it can be FPM or FPKM depends on what you did earlier). The good think is to merge these to files into one file (See figure 1). 
+ - At this step, I will have two files. The first file `mRNA-results.txt` contains: baseMean, log2FoldChange, lfcSE, stat, pvalue, padj, the second one contains normalized counts (it can be FPM or FPKM depends on what you did earlier). The good thing is to merge these tow files into one file (See figure 1). 
 
 ![Figure 1. ](https://github.com/AnimaTardeb/DEG-RNA-seq/blob/master/Images/Présentation1.jp2)
 Figure 1: the different files obtained a the end of this step
@@ -193,7 +193,7 @@ dev.off()
 
 ```
 
-Or Volcano  plot 
+ - Or Volcano  plot 
 
 ```R
 
@@ -210,8 +210,7 @@ geom_text_repel(data=head(mydata2, 40), aes(label=Length.name) ,size = 2)+ #addi
 geom_vline(xintercept=0, linetype="dashed",color = "black", size=.5)
 
 dev.off()
-
-
 ```
+
 
  - TO BE CONTINUED ...
