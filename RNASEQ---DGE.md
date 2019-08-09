@@ -139,4 +139,6 @@ write.table(CountsN, file="mRNA-normalizedCounts.txt", sep="\t")
 
 ```
  - At this step I will have two files. The first file `mRNA-results.txt` contains: baseMean, log2FoldChange, lfcSE, stat, pvalue, padj, the seconde one contain normalized counts (it can be FPM or FPKM depends on what you did earlier). The good think is to merge these to files into one file (See figure 1). 
+
 ![Figure 1. ](https://github.com/AnimaTardeb/DEG-RNA-seq/blob/master/Images/Présentation1.pdf)
+
