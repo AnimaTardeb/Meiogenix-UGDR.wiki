@@ -150,19 +150,19 @@ Figure 1: the different files obtained a the end of this step
 #need some information from the gene length file.
 length=data.frame(rownames(Length),Length$name, Length$length)
 
-#table of results:
+#Merge table of results to gene name table:
 idx=match(length$rownames.Length,rownames(respadjfc))
 Lengthmatch = as.data.frame(length[!is.na(idx),])
 tDESEQmatch = respadjfc[idx[!is.na(idx)],]
 Table1=cbind(tDESEQmatch, Lengthmatch)
-#write.table(Table1[order(Table1 $padj),],file=outputfile2,sep=";",quote=F)
+#write.table(Table1[order(Table1$padj),],file=outputfile2,sep=";",quote=F)
 
-#table of counts
+#Merge table of counts to gene name table
 idx=match(length$rownames.Length,rownames(data2))
 Lengthmatch = as.data.frame(length[!is.na(idx),])
 tDESEQmatch = data2[idx[!is.na(idx)],]
 Table2=cbind(tDESEQmatch, Lengthmatch)
-#write.table(Table2[order(Table2 $padj),],file=outputfile1,sep=";",quote=F)
+#write.table(Table2[order(Table2$padj),],file=outputfile1,sep=";",quote=F)
 
 #Merge Table1 and Table2 by matching the genenames
 idx=match(rownames(Table1),rownames(Table2))
@@ -170,7 +170,47 @@ Lengthmatch = as.data.frame(Table1[!is.na(idx),])
 tDESEQmatch = Table2[idx[!is.na(idx)],]
 Table3=cbind(tDESEQmatch, Lengthmatch)
 #The last file that merges the normalized counts and the results matched by gene name.
-write.table(Table3[order(Table3 $padj),],file=outputfile3,sep="\t",quote=F)
+write.table(Table3[order(Table3$padj),],file=outputfile3,sep="\t",quote=F)
+```
+
+ - Plot Significant Results: Volcano plot and/or MAplot. 
+
+```R
+#Use the outputfile2 (table1).
+name=read.table("outputfile2", header=T,sep=";",row.names = 1)
+#another type of maplot
+png("mRNA_MAggplot.png", width = 7*300, height = 5*300, res = 400, pointsize = 12)
+ggmaplot(name, main = expression("B. vs A."), 
+fdr = 0.05, fc = 0.75, size = 1,
+palette = c("#B31B21", "#1465AC", "darkgray"),
+genenames = as.vector(name[,"Length.name"]),#for mRNA
+legend = "top", top = 30,
+font.label = c("bold", 5),
+font.legend = "bold",
+font.main = "bold",
+ggtheme = ggplot2::theme_light())
+dev.off()
 
 ```
 
+Or Volcano  plot 
+
+```R
+Script modified from the original one. However I don't remember where I get the original script. SORRY.
+png("mRNA_volcanoggplot.png", width = 7*400, height = 5*300, res = 400, pointsize = 12)
+
+mydata<-name%>%mutate(threshold = ifelse(log2FoldChange >= 1 & padj<0.05 ,"UP", ifelse(log2FoldChange<=-1 & padj<0.05, "Down", "NA")))
+mydata2=subset(mydata, mydata$threshold=="UP" | mydata$threshold=="Down")
+ggplot(mydata, aes(x=log2FoldChange, y=-log10(padj)),fdr = 0.05, fc = 1, size = 100,) + xlim(-2, 2)+#ylim(0,10)+
+geom_point(aes(colour = threshold), size=1.5) +theme_light()+
+theme(axis.text.x=element_text(size=rel(1.5)),axis.text.y=element_text(size=rel(1.5)), text = element_text(size=14))+
+scale_colour_manual(values = c("UP"= "#B31B21", "Down"="#1465AC",  "NA"= "darkgray"))+
+geom_text_repel(data=head(mydata2, 40), aes(label=Length.name) ,size = 2)+ #adding text for the top 20 genes
+geom_vline(xintercept=0, linetype="dashed",color = "black", size=.5)
+
+dev.off()
+
+
+```
+
+TO BE CONTINUED ...
