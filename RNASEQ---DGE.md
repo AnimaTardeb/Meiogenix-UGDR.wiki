@@ -52,7 +52,7 @@ Important: informations on how to design the formula [are here](https://hbctrain
 
 3. Normalize the counts, estimate dispersion and fit curve to gene-wise dispersion. All these steps are carried out by Deseq() function. for more information about these steps [See ](https://hbctraining.github.io/DGE_workshop/lessons/04_DGE_DESeq2_analysis.html). 
 
-> DESeq2 will model the raw counts, using normalization factors (size factors) to account for differences in library depth. Then, it will estimate the gene-wise dispersions and shrink these estimates to generate more accurate estimates of dispersion to model the counts. Finally, DESeq2 will fit the negative binomial model and perform hypothesis testing using the Wild test or Likelihood Ratio Test.
+> NOTE 1: DESeq2 will model the raw counts, using normalization factors (size factors) to account for differences in library depth. Then, it will estimate the gene-wise dispersions and shrink these estimates to generate more accurate estimates of dispersion to model the counts. Finally, DESeq2 will fit the negative binomial model and perform hypothesis testing using the Wild test or Likelihood Ratio Test.
 **Note Credit: hbctraining.github.io.**
 >
 However, commend line to : 
@@ -64,16 +64,18 @@ sizeFactors(dds)
 plotDispEsts(dds)
 
 ```
-> NOTE: DESeq2 doesn’t actually use normalized counts, rather it uses the raw counts and models the normalization inside the Generalized Linear Model (GLM). These normalized counts will be useful for downstream visualization of results, but cannot be used as input to DESeq2 or any other tools that peform differential expression analysis which use the negative binomial model.
+> NOTE 2: DESeq2 doesn’t actually use normalized counts, rather it uses the raw counts and models the normalization inside the Generalized Linear Model (GLM). These normalized counts will be useful for downstream visualization of results, but cannot be used as input to DESeq2 or any other tools that peform differential expression analysis which use the negative binomial model.
 **Note Credit: hbctraining.github.io.**
 
 in other words we can't use deseq2(normalized_counts).
 >
 
 4. PCA Analysis
+
 The PCA plot is useful to see the similarity between samples, overall effect of experiments and batch effect. Moreover, PCA plots helps in identifying samples outliers.
 
 Deseq2 used regulated log transform (rlog)
+
 ```R
 library(ggplot2)
 rld <- rlogTransformation(dds, blind=TRUE) 
@@ -83,24 +85,24 @@ rld <- rlogTransformation(dds, blind=TRUE)
 png("PCA.png", width = 7*300, height = 5*300, res = 400, pointsize = 12)
 plotPCA(rld, intgroup=c('groups', 'samples"),ntop = 6000, returnData = F)
 p <- plotPCA(rld,intgroup=c('groups'),ntop = 6000, returnData = F)+theme_light()
-p + geom_text(aes_string(x = "PC1", y = "PC2", label = "name"), color = "black")+theme_light()
+p + geom_text(aes_string(x = "PC1", y = "PC2", label = "name"), color = "black") + theme_light()
 dev.off()
 ```
 
 5. RUN Deseq2()
 
-You can run the Deseq2 for differential gene expression 
+know, You can run the Deseq2 for differential gene expression analysis.
+
 ```R
 dds <- DESeq(dds)
-#it would be interesting if we output the normalized cunts 
-normalized_counts <- counts(dds, normalized=TRUE)
-write.table(normalized_counts, file="data/normalized_counts.txt", sep="\t", quote=F, col.names=NA)
+
 ```
-6.Results and visualisation
 
-Plot the dispersion that should be identical to the one plotted earlier. 
+6. Results
 
-Extract the results.
+ - Plot the dispersion `plotDispEsts(dds)` that should be identical to the one plotted earlier. 
+
+ - Extract the results.
 
 ```R
 contrast=c("groups","B","A")
@@ -116,15 +118,16 @@ up
 down
 ```
 
-It would be interesting to see the distribution of the pvalue of the results.
+ - It would be interesting to see the distribution of the results P-value.
 
 ```R
-#plot the pvalue
+#plot the P_value
 png("mRNA_pval.png", width = 7*300, height = 5*300, res = 400, pointsize = 12)
 hist(res$pvalue,breaks=100,col="grey", xlab="p-value",main="p-value distribution")
 dev.off() #can do better plot
 ```
-retrieve the results into files
+
+ - Retrieve the results into files
 
 ```R
 #Write tables: 
@@ -135,3 +138,5 @@ write.table(respadjfc,file="mRNA-results.txt",sep="\t",quote=F)
 write.table(CountsN, file="mRNA-normalizedCounts.txt", sep="\t")
 
 ```
+ - At this step I will have two files. The first file `mRNA-results.txt` contains: baseMean, log2FoldChange, lfcSE, stat, pvalue, padj, the seconde one contain normalized counts (it can be FPM or FPKM depends on what you did earlier). The good think is to merge these to files into one file (See figure 1). 
+![Figure 1. ](https://github.com/AnimaTardeb/DEG-RNA-seq/blob/master/Images/Présentation1.pdf)
